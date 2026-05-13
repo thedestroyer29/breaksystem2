@@ -1,0 +1,310 @@
+:root {
+    --bg: #081120;
+    --card: #0f1c33;
+    --card2: #132542;
+    --primary: #2563eb;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --text: #ffffff;
+    --muted: #94a3b8;
+    --wall: #64748b;
+    --empty: #1e293b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.main-wrapper {
+    width: 100%;
+    max-width: 420px;
+}
+
+.menu-screen,
+.game-container {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.35);
+}
+
+.title-game {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 25px;
+    line-height: 1;
+}
+
+.title-game span {
+    color: var(--success);
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    background: var(--card2);
+    color: white;
+    font-size: 1rem;
+}
+
+.btn-main,
+.btn-sub,
+.controls button,
+.modal-footer button {
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-main {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    margin-bottom: 10px;
+}
+
+.btn-sub {
+    width: 100%;
+    background: var(--card2);
+    color: white;
+}
+
+.btn-main:hover,
+.btn-sub:hover,
+.controls button:hover,
+.modal-footer button:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+.credits {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.instructions {
+    margin-top: 20px;
+    background: var(--card2);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.instructions h3 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.instructions ul {
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.stats {
+    margin-bottom: 18px;
+}
+
+.user-name {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.info-row {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    background: var(--card2);
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.cell {
+    aspect-ratio: 1/1;
+    border-radius: 6px;
+    background: var(--empty);
+    transition: 0.15s;
+}
+
+.wall {
+    background: var(--wall);
+}
+
+.player {
+    background: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+}
+
+.finish {
+    background: var(--success);
+}
+
+.hidden {
+    background: var(--empty) !important;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.side-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.side-btn button {
+    background: var(--card2);
+    color: white;
+}
+
+.d-pad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.middle-row {
+    display: flex;
+    gap: 6px;
+}
+
+.d-pad button {
+    min-width: 70px;
+    background: var(--primary);
+    color: white;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 999;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 500px;
+    background: var(--card);
+    border-radius: 18px;
+    padding: 25px;
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+table th {
+    background: var(--card2);
+    color: var(--muted);
+    padding: 12px;
+    font-size: 0.9rem;
+}
+
+table td {
+    padding: 12px;
+    text-align: center;
+    background: #10203a;
+    border-top: 1px solid #1e293b;
+}
+
+#clear-all-btn {
+    background: var(--danger);
+    color: white;
+}
+
+.modal-footer button:last-child {
+    background: var(--primary);
+    color: white;
+}
+
+@media (max-width: 480px) {
+
+    .menu-screen,
+    .game-container {
+        padding: 18px;
+    }
+
+    .title-game {
+        font-size: 2.3rem;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .side-btn {
+        width: 100%;
+        flex-direction: row;
+    }
+
+    .side-btn button {
+        flex: 1;
+    }
+
+    .d-pad button {
+        min-width: 60px;
+    }
+}

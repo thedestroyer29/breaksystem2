@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blind Maze</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="menu-container" class="menu-screen">
+            <h1 class="title-game">Blind <br> <span>Maze</span></h1>
+            <div class="input-group">
+                <label>Input Your Name:</label>
+                <input type="text" id="username" placeholder="Enter Name..." maxlength="12">
+            </div>
+            <button id="btn-start" class="btn-main">START GAME</button>
+            <button id="btn-leaderboard" class="btn-sub">LEADERBOARD</button>
+            <div class="instructions">
+            <h3>How To Play</h3>
+            <ul>
+                <li>Hafalkan posisi tembok sebelum menghilang.</li>
+                <li>Gunakan tombol arah untuk bergerak.</li>
+                <li>Capai kotak hijau untuk menyelesaikan stage.</li>
+                <li>Semakin tinggi stage, semakin sulit maze.</li>
+            </ul>
+            </div>
+            <div class="credits">LKS - 2026 - Mobile Web</div>
+        </div>
+
+        <div id="game-container" class="game-container" style="display: none;">
+            <header class="stats">
+                <div class="user-name"></div>
+                <div class="info-row">
+                    <span>HP: <span id="hp-count">5</span></span> | 
+                    <span>Time: <span id="timer">0</span>s</span> | 
+                    <span id="stage-text">Stage 1</span>
+                </div>
+            </header>
+
+            <div id="maze-grid" class="grid"></div>
+
+            <div class="controls">
+                <div class="side-btn">
+                    <button id="btn-pause">PAUSE</button>
+                    <button onclick="location.reload()">RESTART</button>
+                </div>
+                <div class="d-pad">
+                    <button id="btn-up">UP</button>
+                    <div class="middle-row">
+                        <button id="btn-left">LEFT</button>
+                        <button id="btn-down">DOWN</button>
+                        <button id="btn-right">RIGHT</button>
+                    </div>
+                </div>
+            </div> 
+        </div>
+
+        <div id="leaderboard-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-btn" onclick="document.getElementById('leaderboard-modal').style.display='none'">&times;</span>
+                <h2>Leaderboard</h2>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Stage</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/maze.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/controller.js"></script>
+</body>
+</html>
